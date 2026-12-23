@@ -30,7 +30,7 @@ W_{ij} = \frac{ A_{ij} }{ \sum_{l=1}^{N} A_{lj} }, \qquad u = W^T v(x)
 s \leftarrow \text{GRU}( s, u ), \qquad s \leftarrow s + \text{MLP}( \text{LN}(s) )
 ```
 
-**Reading it:** S is the number of slots. These steps repeat T times (often 3) with the *same* weights. Slots start from random values.
+**Reading it:** S is the number of slots. These steps repeat T times (often 3) with the *same* weights. Slots are drawn from a Gaussian with a learned mean and spread, so the number of slots can change at test time. Slots and inputs are layer-normalised before the projections. A tiny constant is added to A for stability.
 
 ## The five questions
 
@@ -63,6 +63,12 @@ def slot_step(slots, k, v, to_q, eps=1e-8):
 
 The code assumes `import math`, `import torch`, `import torch.nn as nn` and `import torch.nn.functional as F`. It shows the core step only.
 
+## Results from the paper
+
+With 3 training rounds, using more rounds at test time (up to 7) generally improved property prediction, most of all in crowded scenes. Position accuracy sometimes got worse, so the gain is not guaranteed.
+
+**A lesson about looping:** extra rounds help here because the slots compete, and each round refines how pixels are shared out. An ordinary self-attention loop has no such competition.
+
 ## Strengths and weaknesses
 
 **Strengths**
@@ -73,4 +79,4 @@ The code assumes `import math`, `import torch`, `import torch.nn as nn` and `imp
 - The number of slots must be chosen.
 - Struggles on complex real images without extra help.
 
-*The equations on this page were written from general knowledge and have not yet been checked line by line against the paper. Confirm them before citing. The publication venue may come from general knowledge.*
+*The equations and reported results on this page were checked against the paper on 2026-12-24.*

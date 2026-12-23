@@ -2,7 +2,7 @@
 
 A tracked list of attention mechanisms for **language models** and **computer vision**, grouped by what each one changes.
 
-**Last updated:** 2026-12-23 | **Last checked for new papers:** 2026-12-23
+**Last updated:** 2026-12-24 | **Last checked for new papers:** 2026-12-23
 
 <!-- counts -->**80 mechanisms:** 4 shared basics, 35 LLM, 41 CV<!-- /counts -->
 
@@ -142,42 +142,42 @@ Weight counts use a reduction ratio of 16 where it applies, and leave out bias t
 | [ ] | Channel | SE-Net | 2017 | [1709.01507](https://arxiv.org/abs/1709.01507) | ok | Squeeze, then reweight channels | Gate | [Open](details/cv/2026-12-23-se-net.md) |
 | [ ] | Channel | GSoP | 2018 | [1811.12006](https://arxiv.org/abs/1811.12006) | ok | Second-order channel statistics | Gate | [Open](details/cv/2026-12-23-gsop.md) |
 | [ ] | Channel | SK-Net | 2019 | [1903.06586](https://arxiv.org/abs/1903.06586) | ? | Selects between kernel sizes | Gate | [Open](details/cv/2026-12-23-sk-net.md) |
-| [ ] | Channel | ECA-Net | 2019 | [1910.03151](https://arxiv.org/abs/1910.03151) | ? | 1D convolution over channels | Gate | [Open](details/cv/2026-12-23-eca-net.md) |
+| [ ] | Channel | ECA-Net | 2019 | [1910.03151](https://arxiv.org/abs/1910.03151) | ok | 1D convolution over channels | Gate | [Open](details/cv/2026-12-23-eca-net.md) |
 | [ ] | Channel | FcaNet | 2020 | [2012.11879](https://arxiv.org/abs/2012.11879) | ok | Frequency components, not only the mean | Gate | [Open](details/cv/2026-12-23-fcanet.md) |
 | [ ] | Spatial | Spatial Transformer Network | 2015 | [1506.02025](https://arxiv.org/abs/1506.02025) | ok | Learned geometric transform | No | [Open](details/cv/2026-12-23-spatial-transformer.md) |
-| [ ] | Spatial | Attention U-Net (medical) | 2018 | [1804.03999](https://arxiv.org/abs/1804.03999) | ? | Gates on skip connections | Gate | [Open](details/cv/2026-12-23-attention-unet.md) |
+| [ ] | Spatial | Attention U-Net (medical) | 2018 | [1804.03999](https://arxiv.org/abs/1804.03999) | ok | Gates on skip connections | Gate | [Open](details/cv/2026-12-23-attention-unet.md) |
 | [ ] | Channel + spatial | BAM | 2018 | [1807.06514](https://arxiv.org/abs/1807.06514) | ? | Parallel branches | Gate | [Open](details/cv/2026-12-23-bam.md) |
 | [ ] | Channel + spatial | CBAM | 2018 | [1807.06521](https://arxiv.org/abs/1807.06521) | ok | Channel, then spatial | Gate | [Open](details/cv/2026-12-23-cbam.md) |
-| [ ] | Channel + spatial | DANet | 2018 | [1809.02983](https://arxiv.org/abs/1809.02983) | ? | Self-attention on both axes | Yes | [Open](details/cv/2026-12-23-danet.md) |
+| [ ] | Channel + spatial | DANet | 2018 | [1809.02983](https://arxiv.org/abs/1809.02983) | ok | Self-attention on both axes | Yes | [Open](details/cv/2026-12-23-danet.md) |
 | [ ] | Channel + spatial | Triplet Attention | 2020 | [2010.03045](https://arxiv.org/abs/2010.03045) | ok | Rotates the tensor to mix dimensions | Gate | [Open](details/cv/2026-12-23-triplet-attention.md) |
 | [ ] | Channel + spatial | Coordinate Attention | 2021 | [2103.02907](https://arxiv.org/abs/2103.02907) | ok | Pools height and width separately | Gate | [Open](details/cv/2026-12-23-coordinate-attention.md) |
 | [ ] | Channel + spatial | SimAM | 2021 | ICML 2021, no ID recorded | ? | Parameter-free energy function | Gate | [Open](details/cv/2026-12-23-simam.md) |
 | [ ] | Channel + spatial | GAM (Global Attention Mechanism) | 2021 | [2112.05561](https://arxiv.org/abs/2112.05561) | ok | Keeps channel-spatial interaction information | Gate | [Open](details/cv/2026-12-23-gam.md) |
 | [ ] | Channel + spatial | EMA | 2023 | [2305.13563](https://arxiv.org/abs/2305.13563) | ok | Multi-scale, cross-spatial learning | Gate | [Open](details/cv/2026-12-23-ema.md) |
 | [ ] | Global context | Non-local | 2017 | [1711.07971](https://arxiv.org/abs/1711.07971) | ok | Self-attention over pixels | Yes | [Open](details/cv/2026-12-23-non-local.md) |
-| [ ] | Global context | CCNet | 2018 | [1811.11721](https://arxiv.org/abs/1811.11721) | ? | Criss-cross row and column | Yes | [Open](details/cv/2026-12-23-ccnet.md) |
+| [ ] | Global context | CCNet | 2018 | [1811.11721](https://arxiv.org/abs/1811.11721) | ok | Criss-cross row and column | Yes | [Open](details/cv/2026-12-23-ccnet.md) |
 | [ ] | Global context | GCNet | 2019 | [1904.11492](https://arxiv.org/abs/1904.11492) | ok | Simplified non-local plus SE | Changed | [Open](details/cv/2026-12-23-gcnet.md) |
-| [ ] | Global self-attention | ViT | 2020 | [2010.11929](https://arxiv.org/abs/2010.11929) | ? | All patches attend to all patches | Yes | [Open](details/cv/2026-12-23-vit.md) |
-| [ ] | Global self-attention | CaiT | 2021 | [2103.17239](https://arxiv.org/abs/2103.17239) | ? | Separate class-attention layers | Yes | [Open](details/cv/2026-12-23-cait.md) |
-| [ ] | Window | Swin | 2021 | [2103.14030](https://arxiv.org/abs/2103.14030) | ? | Shifted windows | Yes | [Open](details/cv/2026-12-23-swin.md) |
-| [ ] | Window | Twins | 2021 | [2104.13840](https://arxiv.org/abs/2104.13840) | ? | Local, then subsampled global | Yes | [Open](details/cv/2026-12-23-twins.md) |
+| [ ] | Global self-attention | ViT | 2020 | [2010.11929](https://arxiv.org/abs/2010.11929) | ok | All patches attend to all patches | Yes | [Open](details/cv/2026-12-23-vit.md) |
+| [ ] | Global self-attention | CaiT | 2021 | [2103.17239](https://arxiv.org/abs/2103.17239) | ok | Separate class-attention layers | Yes | [Open](details/cv/2026-12-23-cait.md) |
+| [ ] | Window | Swin | 2021 | [2103.14030](https://arxiv.org/abs/2103.14030) | ok | Shifted windows | Yes | [Open](details/cv/2026-12-23-swin.md) |
+| [ ] | Window | Twins | 2021 | [2104.13840](https://arxiv.org/abs/2104.13840) | ok | Local, then subsampled global | Yes | [Open](details/cv/2026-12-23-twins.md) |
 | [ ] | Window | Focal | 2021 | [2107.00641](https://arxiv.org/abs/2107.00641) | ? | Fine nearby, coarse far away | Yes | [Open](details/cv/2026-12-23-focal-transformer.md) |
-| [ ] | Window | CSWin | 2021 | [2107.00652](https://arxiv.org/abs/2107.00652) | ? | Cross-shaped stripes | Yes | [Open](details/cv/2026-12-23-cswin.md) |
-| [ ] | Window | MaxViT | 2022 | [2204.01697](https://arxiv.org/abs/2204.01697) | ? | Block plus grid attention | Yes | [Open](details/cv/2026-12-23-maxvit.md) |
+| [ ] | Window | CSWin | 2021 | [2107.00652](https://arxiv.org/abs/2107.00652) | ok | Cross-shaped stripes | Yes | [Open](details/cv/2026-12-23-cswin.md) |
+| [ ] | Window | MaxViT | 2022 | [2204.01697](https://arxiv.org/abs/2204.01697) | ok | Block plus grid attention | Yes | [Open](details/cv/2026-12-23-maxvit.md) |
 | [ ] | Window | Krause Attention | 2026 | [2602.11534](https://arxiv.org/abs/2602.11534) | ok | Distance-based, local top-k normalization | Changed | [Open](details/cv/2026-12-23-krause-attention.md) |
 | [ ] | Axial | Axial-DeepLab | 2020 | [2003.07853](https://arxiv.org/abs/2003.07853) | ? | Rows, then columns | Yes | [Open](details/cv/2026-12-23-axial-deeplab.md) |
-| [ ] | Reduced KV | PVT | 2021 | [2102.12122](https://arxiv.org/abs/2102.12122) | ? | Downsamples keys and values | Yes | [Open](details/cv/2026-12-23-pvt.md) |
-| [ ] | Deformable / routed | Deformable DETR | 2020 | [2010.04159](https://arxiv.org/abs/2010.04159) | ? | Learned sampling points | Changed | [Open](details/cv/2026-12-23-deformable-detr.md) |
+| [ ] | Reduced KV | PVT | 2021 | [2102.12122](https://arxiv.org/abs/2102.12122) | ok | Downsamples keys and values | Yes | [Open](details/cv/2026-12-23-pvt.md) |
+| [ ] | Deformable / routed | Deformable DETR | 2020 | [2010.04159](https://arxiv.org/abs/2010.04159) | ok | Learned sampling points | Changed | [Open](details/cv/2026-12-23-deformable-detr.md) |
 | [ ] | Deformable / routed | DAT | 2022 | [2201.00520](https://arxiv.org/abs/2201.00520) | ok | Deformable attention backbone | Yes | [Open](details/cv/2026-12-23-dat.md) |
 | [ ] | Deformable / routed | BiFormer | 2023 | [2303.08810](https://arxiv.org/abs/2303.08810) | ok | Region routing, then token attention | Yes | [Open](details/cv/2026-12-23-biformer.md) |
-| [ ] | Channel self-attention | XCiT | 2021 | [2106.09681](https://arxiv.org/abs/2106.09681) | ? | Attends over channel covariance | Changed | [Open](details/cv/2026-12-23-xcit.md) |
+| [ ] | Channel self-attention | XCiT | 2021 | [2106.09681](https://arxiv.org/abs/2106.09681) | ok | Attends over channel covariance | Changed | [Open](details/cv/2026-12-23-xcit.md) |
 | [ ] | Channel self-attention | DaViT | 2022 | [2204.03645](https://arxiv.org/abs/2204.03645) | ok | Alternates spatial and channel | Yes | [Open](details/cv/2026-12-23-davit.md) |
 | [ ] | Linear | Focused Linear (FLatten) | 2023 | [2308.00442](https://arxiv.org/abs/2308.00442) | ok | Sharpens linear attention | Changed | [Open](details/cv/2026-12-23-focused-linear-attention.md) |
 | [ ] | Linear | Agent Attention | 2023 | [2312.08874](https://arxiv.org/abs/2312.08874) | ok | Agent tokens sit between queries and keys | Yes | [Open](details/cv/2026-12-23-agent-attention.md) |
 | [ ] | Differential | Visual-Contrast Attention | 2025 | [2511.00833](https://arxiv.org/abs/2511.00833) | ok | Linear differential attention for ViTs | Changed | [Open](details/cv/2026-12-23-visual-contrast-attention.md) |
 | [ ] | Sparse softmax | Entmax-1.5 ViT | 2026 | [2605.23868](https://arxiv.org/abs/2605.23868) | ok | Swaps softmax for entmax-1.5 | Changed | [Open](details/cv/2026-12-23-entmax-vit.md) |
 | [ ] | Large kernel | VAN | 2022 | [2202.09741](https://arxiv.org/abs/2202.09741) | ? | Attention maps from convolutions | Gate | [Open](details/cv/2026-12-23-van.md) |
-| [ ] | Object / mask | Slot Attention | 2020 | [2006.15055](https://arxiv.org/abs/2006.15055) | ? | Slots compete for pixels | Changed | [Open](details/cv/2026-12-23-slot-attention.md) |
+| [ ] | Object / mask | Slot Attention | 2020 | [2006.15055](https://arxiv.org/abs/2006.15055) | ok | Slots compete for pixels | Changed | [Open](details/cv/2026-12-23-slot-attention.md) |
 | [ ] | Object / mask | Mask2Former | 2021 | [2112.01527](https://arxiv.org/abs/2112.01527) | ? | Cross-attention inside predicted masks | Yes | [Open](details/cv/2026-12-23-mask2former.md) |
 | [ ] | Video | TimeSformer | 2021 | [2102.05095](https://arxiv.org/abs/2102.05095) | ? | Splits space and time | Yes | [Open](details/cv/2026-12-23-timesformer.md) |
 
@@ -214,3 +214,4 @@ To change the list, edit the newest file in `snapshots/`, then run `python scrip
 | Date | Papers added | Report |
 |---|---|---|
 | 2026-12-23 | 7 to Inbox | [First version, plus guides for all 80 mechanisms](updates/2026-12-23-update.md) |
+| 2026-12-24 | 0 | [15 vision guides checked against their papers](updates/2026-12-24-update.md) |

@@ -26,7 +26,7 @@ Rather than compare a query with every pixel, predict a few places to look and h
 \sum_{k=1}^{K} A_{mqk} = 1
 ```
 
-**Reading it:** $`p_q`$ is a reference point. The offsets $`\Delta p`$ and weights A are both linear functions of the query $`z_q`$. The defaults are M = 8 heads and K = 4 points, read by bilinear sampling.
+**Reading it:** $`p_q`$ is a reference point. The offsets $`\Delta p`$ and weights A are both linear functions of the query $`z_q`$. The weights pass through a softmax. The defaults are M = 8 heads and K = 4 points for each of 4 feature levels, read by bilinear sampling.
 
 ## The five questions
 
@@ -46,6 +46,10 @@ Rather than compare a query with every pixel, predict a few places to look and h
 
 Compare with the [core attention page](../core/2026-12-23-scaled-dot-product.md).
 
+## Results from the paper
+
+On COCO it reached 43.8 AP in 50 epochs, against 42.0 AP for DETR after 500. Small objects improved from 20.5 to 26.4 AP.
+
 ## Strengths and weaknesses
 
 **Strengths**
@@ -56,4 +60,4 @@ Compare with the [core attention page](../core/2026-12-23-scaled-dot-product.md)
 - It decides where to look before seeing what is there.
 - Few points can miss objects.
 
-*The equations on this page were written from general knowledge and have not yet been checked line by line against the paper. Confirm them before citing. The publication venue may come from general knowledge.*
+*The equations and reported results on this page were checked against the paper on 2026-12-24.*
