@@ -22,13 +22,19 @@ def split_row(line):
 
 def main():
     errors = []
-    for folder in ("snapshots", "updates", "notes"):
-        for p in (ROOT / folder).glob("*.md"):
+    for folder in ("snapshots", "updates", "notes", "details"):
+        for p in (ROOT / folder).rglob("*.md"):
             m = NAME.match(p.name)
             try:
                 date.fromisoformat(m.group(1))
             except (AttributeError, ValueError):
-                errors.append(f"{folder}/{p.name}: name must start with a valid YYYY-MM-DD date")
+                errors.append(f"{p.relative_to(ROOT)}: name must start with a valid YYYY-MM-DD date")
+            body = p.read_text(encoding="utf-8")
+            if body.count("```") % 2:
+                errors.append(f"{p.relative_to(ROOT)}: a code or math block is not closed")
+            for target in re.findall(r"\]\(([^)#:\s]+)(?:#[^)]*)?\)", body):
+                if not (p.parent / target).exists():
+                    errors.append(f"{p.relative_to(ROOT)}: broken link {target}")
 
     snaps = sorted((ROOT / "snapshots").glob("*-attention-tracker.md"))
     if not snaps:
@@ -60,9 +66,6 @@ def main():
     links = re.findall(r"\[(\d{4}\.\d{4,5})\]\(https://arxiv\.org/abs/(\d{4}\.\d{4,5})\)", text)
     errors += [f"link text {a} points to {b}" for a, b in links if a != b]
     errors += [f"{i} is listed {k} times" for i, k in Counter(a for a, _ in links).items() if k > 1]
-    for target in re.findall(r"\]\((\.\./[^)#]+)\)", text):
-        if not (latest.parent / target).exists():
-            errors.append(f"broken link: {target}")
 
     if errors:
         sys.exit("Not published:\n- " + "\n- ".join(errors))
