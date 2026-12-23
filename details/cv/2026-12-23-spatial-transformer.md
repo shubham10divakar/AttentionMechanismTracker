@@ -148,6 +148,22 @@ class SpatialTransformer(nn.Module):
 
 The birds comparison also changes the input resolution, so not all of that gain can be credited to the transformer.
 
+## The five questions
+
+| Question | Answer |
+|---|---|
+| 1. What are the queries, keys and values? | None: a small network predicts a transform |
+| 2. How is similarity scored? | None: positions are computed, not compared |
+| 3. How are the scores normalised? | None: bilinear weights already sum to 1 |
+| 4. Which tokens can interact? | Each output reads four input pixels |
+| 5. What does it cost? | The localisation network, plus about four reads per output value |
+
+## Where is core attention here?
+
+**No.** Absent. It moves sampling points instead of scoring tokens. Its sampler does return in Deformable DETR and DAT.
+
+Compare with the [core attention page](../core/2026-12-23-scaled-dot-product.md).
+
 ## Strengths and weaknesses
 
 **Strengths**
@@ -166,3 +182,5 @@ The birds comparison also changes the input resolution, so not all of that gain 
 1. Why does the transform run from output to input?
 2. With $`s = 0.5`$ and $`t_x = t_y = 0`$, which part of the image do you get?
 3. How would you change STN for a leaf with many separate spots?
+
+*The equations and reported results on this page were checked against the paper on 2026-12-23. The publication venue comes from general knowledge.*
