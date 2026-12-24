@@ -6,6 +6,7 @@ SITE_FOLDER is the showcasehub checkout. Give it once: it is remembered in .site
 which git ignores. After that, scripts/publish.py runs this build by itself.
 
 Output goes to SITE_FOLDER/public/attention-timeline/mechanisms/ and is replaced on every build.
+Links name index.html because the live server does not look for it in a folder.
 Templates are in web/. Only the Markdown that the guides really use is supported; anything the
 build cannot place (a missing guide, an unknown link) stops it before a file is written.
 """
@@ -69,11 +70,11 @@ class Page:
             return frag
         full = (self.source.parent / path).resolve()
         if full.name == "README.md":
-            return self.root
+            return self.root + "index.html"
         if full.name.endswith("five-questions.md"):
-            return self.root + "?view=five"
+            return self.root + "index.html?view=five"
         if full.suffix == ".md" and slug_of(full) in self.slugs:
-            return f"{self.root}{slug_of(full)}/{frag}"
+            return f"{self.root}{slug_of(full)}/index.html{frag}"
         if full.suffix == ".svg" and full.exists():
             rel = full.relative_to(ROOT / "details").as_posix()
             self.images.add(rel)
@@ -240,7 +241,7 @@ def list_page(text, mechs, page):
         mine = [m for m in mechs if m["dom"] == dom]
         fams = "".join(
             f'<div class="fam">{f"<h3>{esc(fam)}</h3>" if fam else ""}<div class="grid">' + "".join(
-                f'<a class="mech c-{m["core"].lower()}" href="{m["slug"]}/" {data(m)}>{thumb(m, "")}<span>'
+                f'<a class="mech c-{m["core"].lower()}" href="{m["slug"]}/index.html" {data(m)}>{thumb(m, "")}<span>'
                 f'<span class="t">{esc(m["name"])}</span><span class="d">{esc(m["change"])}</span>'
                 f'<span class="k">{m["year"]}<span class="tag">{m["core"]}</span>'
                 f'{"" if m["checked"] else "Equations unchecked"}</span></span></a>'
@@ -253,7 +254,7 @@ def list_page(text, mechs, page):
                        f'{"<i></i>" if c else ""}{t} <span class="k">{n}</span></button>' for v, t, n, c in options)
 
     doms = Counter(m["dom"] for m in mechs)
-    five = "".join(f'<tr {data(m)}><td><a href="{m["slug"]}/">{esc(m["name"])}</a></td>'
+    five = "".join(f'<tr {data(m)}><td><a href="{m["slug"]}/index.html">{esc(m["name"])}</a></td>'
                    + "".join(f"<td>{page.inline(a)}</td>" for a in answers[m["slug"]]) + "</tr>" for m in mechs)
     inbox = [r for r in rows_under(text, "## Inbox") if len(r) > 4]
     reading = rows_under(text, "## 4.")
@@ -261,7 +262,7 @@ def list_page(text, mechs, page):
     return f"""<main>
 <section class="hero"><div class="w">
   <h1>What does each attention mechanism actually change?</h1>
-  <p class="lede">{len(mechs)} mechanisms from language models and computer vision, each with a short guide: the idea, the maths, who can look at whom, and what it costs. The small grids show who attends to whom. The <a href="../">timeline</a> tells the story of why each one appeared.</p>
+  <p class="lede">{len(mechs)} mechanisms from language models and computer vision, each with a short guide: the idea, the maths, who can look at whom, and what it costs. The small grids show who attends to whom. The <a href="../index.html">timeline</a> tells the story of why each one appeared.</p>
   <ul class="kinds">{"".join(f'<li class="c-{k.lower()}"><b>{esc(t)}: {kinds[k]}</b>{esc(d)}</li>' for k, t, d in KINDS)}</ul>
 </div></section>
 <section class="ctl"><div class="w">
@@ -290,11 +291,11 @@ def guide_page(m, before, after, page):
     body = re.sub(r"\A# (.+)\n+(?:\[Back to.*\n)?", "", m["body"])
     title = re.match(r"# (.+)", m["body"])[1]
     paper = f'<a class="btn pri" href="https://arxiv.org/abs/{m["ax"]}" target="_blank" rel="noopener">arXiv {m["ax"]}</a>' if m["ax"] else ""
-    tl = f'<a class="btn" href="../../#p-{m["tl"].replace(".", "-")}">Its story on the timeline</a>' if "tl" in m else ""
+    tl = f'<a class="btn" href="../../index.html#p-{m["tl"].replace(".", "-")}">Its story on the timeline</a>' if "tl" in m else ""
     unsure = "" if m["confirmed"] else " The arXiv ID has not been confirmed either." if m["ax"] and not m["checked"] \
         else " The arXiv ID has not been confirmed." if m["ax"] else ""
     family = m["family"] or "Shared basics"
-    side = lambda x, a, b: f'<a href="../{x["slug"]}/">{a}{esc(x["name"])}{b}</a>' if x else "<span></span>"
+    side = lambda x, a, b: f'<a href="../{x["slug"]}/index.html">{a}{esc(x["name"])}{b}</a>' if x else "<span></span>"
     return title, f"""<main class="w guide c-{m["core"].lower()}">
 <div class="k">{dict(DOMAINS.values())[m["dom"]]} · {esc(family)} · {m["year"]} · Core attention: {m["core"]}</div>
 <h1>{page.inline(title)}</h1>
@@ -303,7 +304,7 @@ def guide_page(m, before, after, page):
 {page.render(body.strip().rsplit(chr(10), 1)[0])}
 <nav class="pn" aria-label="Other mechanisms">{side(before, "← ", "")}{side(after, "", " →")}</nav>
 </main>
-<footer><div class="w"><p>Part of <a href="../">Attention mechanisms</a>. Spotted a mistake? <a href="{REPO}/issues">Report it on GitHub</a>.</p></div></footer>"""
+<footer><div class="w"><p>Part of <a href="../index.html">Attention mechanisms</a>. Spotted a mistake? <a href="{REPO}/issues">Report it on GitHub</a>.</p></div></footer>"""
 
 
 def build(site):
@@ -320,7 +321,7 @@ def build(site):
 
     images, files = {m["thumb"] for m in mechs}, dict(assets)
     page = Page(ROOT / "details" / "x.md", "", slugs)
-    files["index.html"] = fill(template, title="Attention mechanisms", path="", root="./", version=version,
+    files["index.html"] = fill(template, title="Attention mechanisms", path="index.html", root="./", version=version,
                                description=f"{len(mechs)} attention mechanisms from language models and computer vision, "
                                            "with the maths, who attends to whom, and the cost of each.",
                                body=list_page(text, mechs, page))
@@ -328,7 +329,7 @@ def build(site):
         page = Page(m["source"], "../", slugs)
         title, body = guide_page(m, mechs[i - 1] if i else None, mechs[i + 1] if i + 1 < len(mechs) else None, page)
         files[f'{m["slug"]}/index.html'] = fill(template, title=esc(f"{title} | Attention mechanisms"), root="../",
-                                                path=m["slug"] + "/", version=version, body=body,
+                                                path=m["slug"] + "/index.html", version=version, body=body,
                                                 description=esc(f'{m["name"]}: {m["change"]}. The idea, the maths and the cost.'))
         images |= page.images
     kinds = Counter(m["core"] for m in mechs)
