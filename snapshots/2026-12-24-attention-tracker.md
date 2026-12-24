@@ -2,6 +2,8 @@
 
 A tracked list of attention mechanisms for **language models** and **computer vision**, grouped by what each one changes.
 
+**[Read the web version](https://subhamdivakar.com/attention-timeline/mechanisms/)**: search, filter and compare every mechanism, next to a [timeline of the papers](https://subhamdivakar.com/attention-timeline/).
+
 **Last updated:** 2026-12-24 | **Last checked for new papers:** 2026-12-23
 
 <!-- counts -->**80 mechanisms:** 4 shared basics, 35 LLM, 41 CV<!-- /counts -->
@@ -205,9 +207,11 @@ Weight counts use a reduction ratio of 16 where it applies, and leave out bias t
 | `updates/` | Dated report from each check for new papers |
 | `details/` | A dated guide for each mechanism, in `core/`, `llm/` and `cv/`, plus the five-question comparison |
 | `notes/` | Dated reading notes, starting with a [template](../notes/2026-12-23-notes-template.md) |
-| `scripts/publish.py` | Checks the newest snapshot and publishes it as the README |
+| `scripts/publish.py` | Checks the newest snapshot and publishes it as the README, then rebuilds the web version |
+| `scripts/build_web.py`, `web/` | Build the [web version](https://subhamdivakar.com/attention-timeline/mechanisms/) from the snapshot and guides |
+| `plans/` | Dated plans for work on the repo itself |
 
-To change the list, edit the newest file in `snapshots/`, then run `python scripts/publish.py`.
+To change the list, edit the newest file in `snapshots/`, then run `python scripts/publish.py`. The [web version note](../notes/2026-12-24-web-version.md) covers putting the result on the site.
 
 ## 6. Check log
 

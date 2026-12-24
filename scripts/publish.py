@@ -3,6 +3,8 @@
 Usage: python scripts/publish.py          check, refresh counts, write README.md
        python scripts/publish.py --check  check only, write nothing
 
+Once scripts/build_web.py knows the website folder, publishing also rebuilds the web version there.
+
 Snapshots are named YYYY-MM-DD-attention-tracker.md, so the last name is newest.
 """
 import re
@@ -10,6 +12,8 @@ import sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
+
+import build_web
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-[a-z0-9-]+\.md$")
@@ -22,7 +26,7 @@ def split_row(line):
 
 def main():
     errors = []
-    for folder in ("snapshots", "updates", "notes", "details"):
+    for folder in ("snapshots", "updates", "notes", "plans", "details"):
         for p in (ROOT / folder).rglob("*.md"):
             m = NAME.match(p.name)
             try:
@@ -82,6 +86,10 @@ def main():
     latest.write_text(text, encoding="utf-8", newline="\n")
     (ROOT / "README.md").write_text(text.replace("](../", "]("), encoding="utf-8", newline="\n")
     print("README.md updated")
+    if build_web.CONFIG.exists():
+        build_web.main()
+    else:
+        print("Web version not rebuilt: run python scripts/build_web.py SITE_FOLDER once to set it up")
 
 
 if __name__ == "__main__":
